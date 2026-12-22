@@ -2290,13 +2290,14 @@ def _unzip_to_new_folder(zip_file, folder):
 
 def add_chrome_ext_dir(chrome_options, dir_path):
     option_exists = False
-    for arg in chrome_options.arguments:
+    for arg in list(chrome_options.arguments):
         if arg.startswith("--load-extension="):
             option_exists = True
             chrome_options.arguments.remove(arg)
             chrome_options.add_argument(
                 "%s,%s" % (arg, os.path.realpath(dir_path))
             )
+            break
     if not option_exists:
         chrome_options.add_argument(
             "--load-extension=%s" % os.path.realpath(dir_path)

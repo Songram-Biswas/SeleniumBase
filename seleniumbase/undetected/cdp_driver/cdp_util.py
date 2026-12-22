@@ -950,9 +950,10 @@ def remove_from_tree(tree: cdp.dom.Node, node: cdp.dom.Node) -> cdp.dom.Node:
     if not hasattr(tree, "children"):
         raise TypeError("Object should have a .children attribute!")
     if tree and tree.children:
-        for child in tree.children:
+        for child in list(tree.children):
             if child.backend_node_id == node.backend_node_id:
                 tree.children.remove(child)
+                continue
             remove_from_tree(child, node)
     return tree
 
